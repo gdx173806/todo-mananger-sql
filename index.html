@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO App - Fullstack</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+
+    <div id="auth-view" class="todo-container">
+        <header>
+            <h1>Witaj! 👋</h1>
+            <p>Zaloguj się, aby zarządzać zadaniami</p>
+        </header>
+        
+        <form id="auth-form">
+            <div class="input-group-vertical">
+                <input type="email" id="email" placeholder="Adres email" required>
+                <input type="password" id="password" placeholder="Hasło" required>
+            </div>
+            <button type="submit" id="login-btn">Zaloguj się</button>
+            <button type="button" id="register-btn" class="secondary-btn">Załóż konto</button>
+        </form>
+        <p id="auth-error" class="error-msg"></p>
+    </div>
+
+    <div id="app-view" class="todo-container" style="display: none;">
+        <header>
+            <div class="header-top">
+                <h1>Moje Zadania</h1>
+                <button onclick="logout()" class="logout-link">Wyloguj</button>
+            </div>
+            <p id="user-display" style="font-size: 0.8rem; color: #888;"></p>
+        </header>
+
+        <div class="input-group">
+            <input type="text" id="task-input" placeholder="Wpisz nowe zadanie...">
+            <button id="add-btn">Dodaj</button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="setFilter('all')">Wszystkie</button>
+            <button class="filter-btn" onclick="setFilter('active')">Do zrobienia</button>
+            <button class="filter-btn" onclick="setFilter('completed')">Zakończone</button>
+        </div>
+
+        <ul id="todo-list"></ul>
+    </div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
